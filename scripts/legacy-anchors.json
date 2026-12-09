@@ -1,0 +1,124 @@
+{
+  "/blog/": [],
+  "/en/Customizing/Spawn-system/convertation/": [
+    "description-of-the-process",
+    "using-the-converted-files"
+  ],
+  "/en/Customizing/Spawn-system/": [
+    "editing-respawn-configurations-with-redeathmatch",
+    "enabling-editing",
+    "disabling-editing"
+  ],
+  "/en/Customizing/Spawn-system/systems-compare/": [
+    "old-format",
+    "new-format"
+  ],
+  "/en/Customizing/commands/": [
+    "admin-commands",
+    "using-redm_reload",
+    "using-redm_convert_spawns",
+    "public-commands"
+  ],
+  "/en/Customizing/convars/": [],
+  "/en/Customizing/": [
+    "main-configuration",
+    "additional-configuration",
+    "config-file-structure",
+    "section-equip",
+    "primary",
+    "secondary",
+    "section-cvars",
+    "section-modes"
+  ],
+  "/en/Customizing/plugins/": [
+    "structure"
+  ],
+  "/en/Getting-started/alternatives/": [
+    "summary",
+    "csdm-212-by-bailopan",
+    "recsdm-by-rehlds-team",
+    "csdm-reapi-by-vaqtincha",
+    "csdm-reapi-by-wopox1337"
+  ],
+  "/en/Getting-started/": [
+    "getting-started",
+    "project-architecture"
+  ],
+  "/en/Getting-started/installation/": [],
+  "/en/Getting-started/requirements/": [
+    "check-the-installed-components",
+    "hlds-version",
+    "regamedll-version",
+    "amxmodx-version",
+    "reapi-version"
+  ],
+  "/en/Work-with-documentation/": [
+    "manual-with-python",
+    "or-docker-image-use"
+  ],
+  "/": [
+    "about",
+    "features"
+  ],
+  "/ru/Customizing/Spawn-system/convertation/": [
+    "_1",
+    "_2"
+  ],
+  "/ru/Customizing/Spawn-system/": [
+    "_1",
+    "_2"
+  ],
+  "/ru/Customizing/Spawn-system/systems-compare/": [
+    "respawn-",
+    "respawn-_1"
+  ],
+  "/ru/Customizing/commands/": [
+    "_1",
+    "redm_reload",
+    "redm_convert_spawns",
+    "_2"
+  ],
+  "/ru/Customizing/convars/": [
+    "_1"
+  ],
+  "/ru/Customizing/": [
+    "_1",
+    "_2",
+    "_3",
+    "equip",
+    "primary",
+    "secondary",
+    "cvars",
+    "modes"
+  ],
+  "/ru/Customizing/plugins/": [
+    "_1"
+  ],
+  "/ru/Getting-started/alternatives/": [
+    "_1",
+    "csdm-212-by-bailopan",
+    "recsdm-by-rehlds-team",
+    "csdm-reapi-by-vaqtincha",
+    "csdm-reapi-by-wopox1337"
+  ],
+  "/ru/Getting-started/": [
+    "_1"
+  ],
+  "/ru/Getting-started/installation/": [],
+  "/ru/Getting-started/requirements/": [
+    "_1",
+    "hlds",
+    "regamedll",
+    "amxmodx",
+    "reapi"
+  ],
+  "/ru/Work-with-documentation/": [
+    "python",
+    "docker"
+  ],
+  "/ru/": [
+    "_1",
+    "_2",
+    "_3"
+  ]
+}
