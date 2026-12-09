@@ -16,7 +16,7 @@ export default defineConfig({
     social: [{ icon: 'github', label: 'ReDeathmatch_AMXX on GitHub', href: 'https://github.com/ReDeathmatch/ReDeathmatch_AMXX' }],
     sidebar: [
       group('Tutorials', 'Уроки', ['tutorials', 'tutorials/first-session', 'tutorials/check-spawn-editor']),
-      group('How-to guides', 'Руководства', ['guides', 'getting-started/installation', 'guides/change-map-config', 'guides/ffa', 'guides/team-csdm', 'guides/bot-practice', 'guides/custom-spawn-preset', 'customizing/spawn-system/convertation']),
+      group('How-to guides', 'Руководства', ['guides', 'getting-started/installation', 'guides/change-map-config', 'guides/equipment-troubleshooting', 'guides/ffa', 'guides/team-csdm', 'guides/bot-practice', 'guides/custom-spawn-preset', 'customizing/spawn-system/convertation']),
       group('Reference', 'Справочник', ['reference', 'getting-started/requirements', 'reference/config-files', 'reference/api', 'reference/natives', 'reference/forwards', 'customizing', 'customizing/commands', 'customizing/convars', 'customizing/plugins', 'customizing/spawn-system/systems-compare']),
       group('Explanation', 'Объяснения', ['explanation', 'explanation/spawn-ownership', 'getting-started', 'customizing/spawn-system', 'getting-started/alternatives']),
       group('Project', 'Проект', ['work-with-documentation'])
