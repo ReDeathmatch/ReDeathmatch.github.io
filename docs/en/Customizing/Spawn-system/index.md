@@ -15,11 +15,11 @@ Upon successful execution of the command, the following will happen:
 
 1) The admin menu will be displayed to the player:
 
-![Menu example](../../../assets/spawns-editor-menu.png)
+![Spawn editor menu in Counter-Strike](../../../assets/spawns-editor-menu.png)
 
 2) If any spawn points already exist in the configuration files, they will be displayed:
 
-![Spawn points visualization](../../../assets/spawns-editor-views.png)
+![Spawn markers visualized on the map](../../../assets/spawns-editor-views.png)
 
 In case of any errors, the system will notify them in the server console or player console, as well as through an informational message in the chat.
 
