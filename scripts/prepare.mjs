@@ -18,6 +18,8 @@ const titles = {
   '/ru/guides/team-csdm/': ["Командный CSDM", "Сохраните команды и непрерывное возрождение, проверьте урон по своим."],
   '/guides/bot-practice/': ["Set up bot practice", "Configure private practice on a compatible bot-enabled server."],
   '/ru/guides/bot-practice/': ["Тренировка с ботами", "Настройте закрытую тренировку на сервере с поддержкой ботов."],
+  '/guides/custom-spawn-preset/': ["Create a custom spawn preset", "Choose between editing map spawn points and writing a ReDM spawn style. Build a repeatable CT-side bot drill with a Pawn addon."],
+  '/ru/guides/custom-spawn-preset/': ["Свой пресет спавна", "Когда достаточно изменить точки на карте, а когда нужен свой стиль ReDM. Пример аддона Pawn для тренировки с ботами на базе CT."],
   '/tutorials/': ["Tutorials", "Learn ReDeathmatch step by step and check the result on a private server."],
   '/ru/tutorials/': ["Уроки", "Изучите ReDeathmatch пошагово и проверьте результат на закрытом сервере."],
   '/tutorials/first-session/': ["Run your first Deathmatch session", "Check plugin loading, mode status, equipment selection and respawn on a private Counter-Strike test server."],
