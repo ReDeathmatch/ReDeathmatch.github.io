@@ -82,10 +82,10 @@ const homeAction = (ru) => [
   'template: splash', 'hero:', '  tagline: ' + tag(titles[ru ? '/ru/' : '/'][1]),
   '  image:', '    html: ' + tag('<img src="/assets/favicon.png" alt="" width="224" height="224" decoding="async">'),
   '  actions:',
-  '    - text: ' + tag(ru ? 'Первый урок' : 'Start the first tutorial'),
+  '    - text: ' + tag(ru ? 'Первый урок' : 'First tutorial'),
   '      link: ' + (ru ? '/ru' : '') + '/tutorials/first-session/',
   '      icon: right-arrow',
-  '    - text: ' + tag(ru ? 'Релизы на GitHub' : 'Releases on GitHub'), '      link: ' + product + '/releases',
+  '    - text: ' + tag(ru ? 'Релизы' : 'Releases'), '      link: ' + product + '/releases',
   '      variant: secondary',
   '    - text: ' + tag(ru ? 'English' : 'Русский'),
   '      link: ' + (ru ? '/' : '/ru/'),
@@ -122,7 +122,9 @@ export async function prepare() {
         ['Reference', 'look up commands and file paths'], ['Explanation', 'understand why the mod behaves as it does'],
       ];
       body = '## ' + (ru ? 'Разделы документации' : 'Find your way through the docs') + '\n\n'
-        + chapters.map(([title, detail], i) => '- [' + title + '](' + prefix + '/' + ['tutorials', 'guides', 'reference', 'explanation'][i] + '/): ' + detail).join('\n')
+        + '<ul class="redm-chapters">\n' + chapters.map(([title, detail], i) =>
+          '<li><a href="' + prefix + '/' + ['tutorials', 'guides', 'reference', 'explanation'][i] + '/"><strong>' + title + '</strong><span>' + detail + '</span></a></li>'
+        ).join('\n') + '\n</ul>'
         + '\n\n' + body;
     }
     if (canonical.endsWith('/work-with-documentation/')) {
