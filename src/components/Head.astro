@@ -1,9 +1,12 @@
 ---
 import DefaultHead from '@astrojs/starlight/components/Head.astro';
+import previews from '../../.astro/redm-og.json';
 const { entry } = Astro.locals.starlightRoute;
 const pathname = Astro.url.pathname;
 const url = new URL(pathname, Astro.site).href;
 const ru = pathname === '/ru/' || pathname.startsWith('/ru/');
+const card = (previews as Record<string, { src: string, width: number, height: number, alt: string }>)[pathname];
+const image = card && new URL(card.src, Astro.site).href;
 const home = pathname === '/' || pathname === '/ru/';
 const project = 'https://github.com/ReDeathmatch/ReDeathmatch_AMXX';
 const schema = {
@@ -13,6 +16,7 @@ const schema = {
   description: entry.data.description,
   inLanguage: ru ? 'ru' : 'en',
   url,
+  ...(image ? { image } : {}),
   ...(home ? {
     applicationCategory: 'GameApplication',
     operatingSystem: 'GoldSrc dedicated server with AMX Mod X',
@@ -21,9 +25,16 @@ const schema = {
     offers: { '@type': 'Offer', price: 0 },
   } : { isPartOf: { '@type': 'WebSite', name: 'ReDeathmatch', url: Astro.site?.href } }),
 };
-const image = new URL('/assets/favicon.png', Astro.site).href;
 ---
 <DefaultHead />
-{entry.id !== '404' && <meta property="og:image" content={image} />}
-{entry.id !== '404' && <meta name="twitter:card" content="summary" />}
+{card && <Fragment>
+  <meta property="og:image" content={image} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content={card.width} />
+  <meta property="og:image:height" content={card.height} />
+  <meta property="og:image:alt" content={card.alt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={image} />
+  <meta name="twitter:image:alt" content={card.alt} />
+</Fragment>}
 {entry.id !== '404' && <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
