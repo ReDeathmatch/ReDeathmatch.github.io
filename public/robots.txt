@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://redeathmatch.github.io/sitemap-index.xml
