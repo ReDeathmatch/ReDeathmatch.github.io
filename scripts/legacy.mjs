@@ -20,7 +20,7 @@ for (const { canonical, legacy, ru } of manifest) {
   const edits = new Map();
   for (const [i, id] of anchors.entries()) {
     if (current.has(id)) continue;
-    const adjusted = i + (canonical === '/' || canonical === '/ru/' ? 1 : 0);
+    const adjusted = i + (canonical === '/' || canonical === '/ru/' ? 2 : 0);
     const start = headings[adjusted]?.index === undefined ?
       page.indexOf('</footer>') : contentStart + headings[adjusted].index;
     if (start < 0) throw new Error('Cannot place an alias for ' + legacy + '#' + id);

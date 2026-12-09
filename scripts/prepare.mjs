@@ -4,6 +4,36 @@ import { dirname, join, relative } from 'node:path';
 export const site = 'https://redeathmatch.github.io';
 export const product = 'https://github.com/ReDeathmatch/ReDeathmatch_AMXX';
 const titles = {
+  '/reference/api/': ["Plugin API", "Public Pawn API provided by ReDeathmatch.amxx, including native signatures, forwards and source links."],
+  '/ru/reference/api/': ["API плагина", "Публичный Pawn API ReDeathmatch.amxx: нативы, форварды и ссылки на исходники."],
+  '/reference/natives/': ["ReDeathmatch natives", "Use public native calls for activation, borrowed configuration and spawn-style registration."],
+  '/ru/reference/natives/': ["Нативы ReDeathmatch", "Публичные нативы управления режимом, чтения конфига и регистрации стратегий возрождения."],
+  '/reference/forwards/': ["Lifecycle and configuration forwards", "Handle initialization, state changes and configuration naming without guessing callback timing."],
+  '/ru/reference/forwards/': ["Форварды жизненного цикла и конфигурации", "Обрабатывайте инициализацию, смену состояния и выбор имён конфигов в нужный момент."],
+  '/tutorials/check-spawn-editor/': ["Inspect a spawn preset without editing it", "Use the spawn editor to connect a known map preset to in-game spawn markers."],
+  '/ru/tutorials/check-spawn-editor/': ["Посмотрите пресет точек без изменений", "Свяжите готовый файл карты с точками, которые показывает редактор в игре."],
+  '/guides/ffa/': ["Configure free-for-all deathmatch", "Choose free-for-all rules and test damage across nominal teams."],
+  '/ru/guides/ffa/': ["Профиль FFA", "Настройте игру каждый за себя и проверьте урон внутри номинальной команды."],
+  '/guides/team-csdm/': ["Configure team CSDM", "Keep teams while enabling continuous respawn, and verify friendly-fire rules."],
+  '/ru/guides/team-csdm/': ["Командный CSDM", "Сохраните команды и непрерывное возрождение, проверьте урон по своим."],
+  '/guides/bot-practice/': ["Set up bot practice", "Configure private practice on a compatible bot-enabled server."],
+  '/ru/guides/bot-practice/': ["Тренировка с ботами", "Настройте закрытую тренировку на сервере с поддержкой ботов."],
+  '/tutorials/': ["Tutorials", "Learn ReDeathmatch step by step and check the result on a private server."],
+  '/ru/tutorials/': ["Уроки", "Изучите ReDeathmatch пошагово и проверьте результат на закрытом сервере."],
+  '/tutorials/first-session/': ["Run your first Deathmatch session", "Check plugin loading, mode status, equipment selection and respawn on a private Counter-Strike test server."],
+  '/ru/tutorials/first-session/': ["Первый сеанс Deathmatch", "Проверьте загрузку плагинов, состояние режима, меню оружия и возрождение на закрытом сервере."],
+  '/guides/': ["How-to guides", "Install the mod, change one map safely or convert older spawn lists."],
+  '/ru/guides/': ["Практические руководства", "Установите мод, безопасно настройте одну карту или перенесите старые точки возрождения."],
+  '/guides/change-map-config/': ["Change one map’s settings safely", "Test a map-specific config, verify active settings and restore the old file if needed."],
+  '/ru/guides/change-map-config/': ["Безопасно измените настройки одной карты", "Проверьте конфиг отдельной карты, действующие настройки и безопасный откат."],
+  '/reference/': ["Reference", "Look up ReDeathmatch commands, console variables, file paths and plugin components."],
+  '/ru/reference/': ["Справочник", "Команды ReDeathmatch, консольные переменные, расположение файлов и состав плагинов."],
+  '/reference/config-files/': ["Configuration files and lookup order", "Find the exact map, map-prefix and default mode config paths plus the separate spawn data directories."],
+  '/ru/reference/config-files/': ["Файлы конфигурации и порядок поиска", "Точные пути конфигов карты, префикса и режима, а также отдельные каталоги данных возрождения."],
+  '/explanation/': ["Explanation", "Understand how ReDeathmatch works with the game’s normal placement and where the project fits among deathmatch mods."],
+  '/ru/explanation/': ["Объяснения", "Как ReDeathmatch взаимодействует со штатной логикой игры и чем отличается от других модов Deathmatch."],
+  '/explanation/spawn-ownership/': ["Who chooses a player’s spawn?", "Follow how custom placement takes over on success and otherwise falls back to the normal Game DLL path."],
+  '/ru/explanation/spawn-ownership/': ["Кто выбирает точку появления игрока?", "Когда действует нестандартная стратегия возрождения и когда выбор возвращается Game DLL."],
   '/': ['ReDeathmatch', 'Deathmatch for Counter-Strike 1.6 and Condition Zero: respawns, equipment menus, spawn protection and configurable round modes.'],
   '/ru/': ['ReDeathmatch', 'Deathmatch для Counter-Strike 1.6 и Condition Zero: мгновенное возрождение, меню оружия, защита при спавне и режимы раундов.'],
   '/ru/blog/': ['Блог', 'Новости проекта и журнал релизов ReDeathmatch.'],
@@ -34,6 +64,8 @@ const titles = {
   '/ru/work-with-documentation/': ['Работа с документацией', 'Как запустить и проверить документацию ReDeathmatch на Astro Starlight.'],
 };
 export function route(file, legacy = false) {
+  const diataxis = /^diataxis\/(en|ru)\/([a-z-]+(?:--[a-z-]+)?)\.md$/.exec(file);
+  if (diataxis) return legacy ? null : (diataxis[1] === 'ru' ? '/ru/' : '/') + diataxis[2].replace('--', '/') + '/';
   if (file === 'blog/ru.md') return legacy ? null : '/ru/blog/';
   const clean = file.replace(/index\.md$/, '').replace(/\.md$/, '/');
   return '/' + (legacy ? clean : clean.replace(/^en\//, '').toLowerCase());
@@ -47,9 +79,11 @@ const contributing = (ru) => ru ?
   'Use Node.js 24. The source pages live in `docs/`. Astro serves English at the default routes and Russian under `/ru/`.';
 const buildCommands = ['```sh','npm ci','npm run dev','npm run build','npm run preview','```'].join('\n');
 const homeAction = (ru) => [
-  'template: splash', 'hero:', '  tagline: ' + tag(titles[ru ? '/ru/' : '/'][1]), '  actions:',
-  '    - text: ' + tag(ru ? 'Установить ReDeathmatch' : 'Install ReDeathmatch'),
-  '      link: ' + (ru ? '/ru' : '') + '/getting-started/installation/',
+  'template: splash', 'hero:', '  tagline: ' + tag(titles[ru ? '/ru/' : '/'][1]),
+  '  image:', '    html: ' + tag('<img src="/assets/favicon.png" alt="" width="224" height="224" decoding="async">'),
+  '  actions:',
+  '    - text: ' + tag(ru ? 'Первый урок' : 'Start the first tutorial'),
+  '      link: ' + (ru ? '/ru' : '') + '/tutorials/first-session/',
   '      icon: right-arrow',
   '    - text: ' + tag(ru ? 'Релизы на GitHub' : 'Releases on GitHub'), '      link: ' + product + '/releases',
   '      variant: secondary',
@@ -77,6 +111,19 @@ export async function prepare() {
         (ru ? 'ReDeathmatch добавляет режим Deathmatch в Counter-Strike 1.6 и Condition Zero. Начните с [системных требований](/ru/getting-started/requirements/) или [установки](/ru/getting-started/installation/).' :
           'ReDeathmatch adds Deathmatch to Counter-Strike 1.6 and Condition Zero. Start with the [server requirements](/getting-started/requirements/) or [installation steps](/getting-started/installation/).') +
         '\n\n' + body.replace(/^#\s*\n/, '').replace(/^<p[\s\S]*?(?=^#{1,6}\s)/m, '');
+    }
+    if (home) {
+      const prefix = ru ? '/ru' : '';
+      const chapters = ru ? [
+        ['Уроки', 'учимся на первом рабочем примере'], ['Руководства', 'выполняем конкретную задачу'],
+        ['Справочник', 'ищем команду или путь к файлу'], ['Объяснения', 'разбираемся, почему система работает так'],
+      ] : [
+        ['Tutorials', 'learn through a first working session'], ['How-to guides', 'complete a practical task'],
+        ['Reference', 'look up commands and file paths'], ['Explanation', 'understand why the mod behaves as it does'],
+      ];
+      body = '## ' + (ru ? 'Разделы документации' : 'Find your way through the docs') + '\n\n'
+        + chapters.map(([title, detail], i) => '- [' + title + '](' + prefix + '/' + ['tutorials', 'guides', 'reference', 'explanation'][i] + '/): ' + detail).join('\n')
+        + '\n\n' + body;
     }
     if (canonical.endsWith('/work-with-documentation/')) {
       body = contributing(ru) + '\n\n' + buildCommands + '\n\n' + (ru ?
