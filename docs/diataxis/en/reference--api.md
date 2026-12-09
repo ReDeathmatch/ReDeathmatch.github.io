@@ -1,5 +1,11 @@
 The public Pawn interface is declared in [`redm.inc`][inc], and the runtime provider is **`ReDeathmatch.amxx`**. This reference matches source revision `ab7e43a`; it does not promise that older archives export the same names. Build with the matching AMX Mod X, ReAPI, JSON and ReDeathmatch include versions. Load the provider with the release's [plugin list](/customizing/plugins/).
 
+Include the API in a Pawn add-on:
+
+```cpp title="plugin.sma"
+#include <redm>
+```
+
 - [Natives](/reference/natives/): nine declarations, signatures, returns and ownership.
 - [Forwards](/reference/forwards/): five declarations, event timing and writable buffers.
 
