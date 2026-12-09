@@ -70,7 +70,7 @@ public bool:SpawnPracticeBot(const player)
 1. Save the example as `redm_practice_ct.sma`. Compile it with AMX Mod X 1.10 and the ReDeathmatch includes from your installed release. Copy `redm_practice_ct.amxx` to `addons/amxmodx/plugins/` and append it to `addons/amxmodx/configs/plugins-redm.ini`. Change the map, then check `amxx list`.
 2. On a test server with bots already working, run these server-console commands:
 
-   ```cfg
+   ```text
    mp_freeforall 1
    redm_spawn_preset "practice_ct"
    ```
