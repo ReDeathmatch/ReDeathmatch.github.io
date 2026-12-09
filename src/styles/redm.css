@@ -26,8 +26,8 @@
 }
 .hero h1 { letter-spacing: -.055em; }
 .hero .tagline { max-width: 31rem; }
-.hero .action.primary { font-weight: 700; }
-.sl-markdown-content h2 { border-inline-start: .2rem solid var(--redm-amber); padding-inline-start: .55rem; }
+.hero .sl-link-button.primary { font-weight: 700; }
+.sl-markdown-content .sl-heading-wrapper.level-h2 { border-inline-start: .2rem solid var(--redm-amber); padding-inline-start: .55rem; }
 
 /* Original project emblem, with its own neutral backing for light and dark themes. */
 .site-title img {
@@ -39,11 +39,11 @@
   border-radius: .4rem;
   background: #e6e9ed;
 }
-.hero > img,
-.hero > picture,
 .hero > .hero-html {
   place-self: center;
+  inline-size: fit-content;
 }
+.hero .hero-html img { display: block; }
 .hero img[src$="/assets/favicon.png"],
 .hero img[alt="ReDeathmatch logo"] {
   inline-size: min(42vw, 14rem);
@@ -54,4 +54,124 @@
   border-radius: 22%;
   background: linear-gradient(145deg, #f8fafc, #cbd4df);
   box-shadow: 0 .75rem 2rem #14171c30;
+}
+
+/* The four documentation entry points stay directly accessible on splash pages. */
+.sl-markdown-content .redm-chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .75rem;
+  padding: 0;
+  list-style: none;
+}
+.sl-markdown-content .redm-chapters > li { margin: 0; }
+.redm-chapters a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: .15rem .75rem;
+  min-block-size: 100%;
+  padding: .8rem 1rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: .6rem;
+  background: color-mix(in srgb, var(--sl-color-bg-sidebar) 62%, transparent);
+  text-decoration: none;
+}
+.redm-chapters a:is(:hover, :focus-visible) { border-color: var(--sl-color-accent-high); }
+.redm-chapters a > span {
+  grid-column: 1;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+}
+.redm-chapters a::after {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  inline-size: .45rem;
+  block-size: .45rem;
+  margin-inline-end: .1rem;
+  border-block-start: 1px solid;
+  border-inline-end: 1px solid;
+  transform: rotate(45deg);
+  content: '';
+}
+
+@media (width < 50rem) {
+  :root {
+    --sl-nav-gap: .5rem;
+    --sl-nav-pad-x: .875rem;
+    --sl-menu-button-size: 2.75rem;
+  }
+  .site-title { min-block-size: 2.75rem; align-items: center; font-size: 1.15rem; }
+  .site-title img { inline-size: 1.75rem; block-size: 1.75rem; }
+
+  header.header .header { justify-content: flex-start; }
+  header.header .title-wrapper { margin-inline-end: auto; }
+  header.header site-search [data-open-modal] {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    margin: 0;
+  }
+  header.header .sl-menu-button { box-shadow: none; }
+  [data-has-hero] header.header .right-group { display: flex; }
+  [data-has-hero] header.header .right-group :is(.social-icons, starlight-lang-select) { display: none; }
+  [data-has-hero] header.header starlight-theme-select label {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+  }
+  [data-has-hero] header.header starlight-theme-select .label-icon {
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    font-size: 1.125rem;
+  }
+  [data-has-hero] header.header starlight-theme-select .caret { display: none; }
+  [data-has-hero] header.header starlight-theme-select select {
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    /* Keep the native picker and its accessible name; only hide the collapsed value. */
+    text-indent: 2.75rem;
+    text-overflow: clip;
+  }
+  [data-has-hero] header.header starlight-theme-select option { text-indent: 0; }
+  .hero { padding-block: .35rem 1.25rem; gap: .85rem; }
+  .hero img[src$="/assets/favicon.png"] { inline-size: clamp(5.5rem, 26vw, 8rem); padding: .65rem; }
+  .hero .copy { gap: .6rem; }
+  .hero .stack { gap: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 8vw, 3rem); }
+  .hero .tagline { max-inline-size: 35ch; text-wrap: pretty; }
+  .hero .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    gap: .25rem .6rem;
+    justify-content: center;
+    margin-inline: auto;
+  }
+  .hero .sl-link-button {
+    justify-content: center;
+    min-block-size: 2.75rem;
+    padding: .55rem .8rem;
+  }
+  .hero .sl-link-button.minimal {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-inline-size: 4rem;
+  }
+
+  [data-has-sidebar] main h1 {
+    font-size: clamp(1.7rem, 7vw, var(--sl-text-h1));
+    text-wrap: pretty;
+  }
+  .sl-markdown-content h2 { font-size: clamp(1.3rem, 5vw, var(--sl-text-h3)); }
+  .sl-markdown-content table:not(:where(.not-content *)) { max-inline-size: 100%; }
+  .sl-markdown-content :is(th, td):not(:where(.not-content *)) { padding-inline: .5rem; }
+  .sl-markdown-content :is(th, td) code { overflow-wrap: anywhere; }
+  .sl-markdown-content pre { max-inline-size: 100%; }
+}
+
+@media (25rem <= width < 50rem) {
+  .sl-markdown-content .redm-chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
