@@ -1,0 +1,30 @@
+/* Red and amber accents echo the mod's team and round HUD without competing with examples. */
+:root {
+  --sl-color-accent-low: #391d26;
+  --sl-color-accent: #d54d61;
+  --sl-color-accent-high: #ffabb7;
+  --sl-color-black: #171319;
+  --sl-color-bg-sidebar: #211a23;
+  --sl-color-bg-nav: #1b151d;
+  --sl-color-hairline: #45323c;
+  --redm-amber: #ffbc76;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #f9dbe0;
+  --sl-color-accent: #a22946;
+  --sl-color-accent-high: #7d1531;
+  --sl-color-black: #fffaf8;
+  --sl-color-bg-sidebar: #fcf1ec;
+  --sl-color-bg-nav: #f7e9e4;
+  --sl-color-hairline: #e7cbd0;
+  --redm-amber: #8d4a0f;
+}
+.site-title { letter-spacing: -.025em; font-weight: 810; }
+.site-title span { color: var(--sl-color-white); }
+[data-has-hero] main {
+  background-image: radial-gradient(ellipse at 86% 12rem, color-mix(in srgb, var(--sl-color-accent) 15%, transparent), transparent 40rem);
+}
+.hero h1 { letter-spacing: -.055em; }
+.hero .tagline { max-width: 31rem; }
+.hero .action.primary { font-weight: 700; }
+.sl-markdown-content h2 { border-inline-start: .2rem solid var(--redm-amber); padding-inline-start: .55rem; }
