@@ -1,0 +1,29 @@
+---
+import DefaultHead from '@astrojs/starlight/components/Head.astro';
+const { entry } = Astro.locals.starlightRoute;
+const pathname = Astro.url.pathname;
+const url = new URL(pathname, Astro.site).href;
+const ru = pathname === '/ru/' || pathname.startsWith('/ru/');
+const home = pathname === '/' || pathname === '/ru/';
+const project = 'https://github.com/ReDeathmatch/ReDeathmatch_AMXX';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': home ? 'SoftwareApplication' : 'TechArticle',
+  name: entry.data.title,
+  description: entry.data.description,
+  inLanguage: ru ? 'ru' : 'en',
+  url,
+  ...(home ? {
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'GoldSrc dedicated server with AMX Mod X',
+    downloadUrl: project + '/releases',
+    sameAs: [project],
+    offers: { '@type': 'Offer', price: 0 },
+  } : { isPartOf: { '@type': 'WebSite', name: 'ReDeathmatch', url: Astro.site?.href } }),
+};
+const image = new URL('/assets/favicon.png', Astro.site).href;
+---
+<DefaultHead />
+{entry.id !== '404' && <meta property="og:image" content={image} />}
+{entry.id !== '404' && <meta name="twitter:card" content="summary" />}
+{entry.id !== '404' && <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
