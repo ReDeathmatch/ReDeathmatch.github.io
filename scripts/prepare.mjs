@@ -26,6 +26,8 @@ const titles = {
   '/ru/tutorials/first-session/': ["Первый сеанс Deathmatch", "Проверьте загрузку плагинов, состояние режима, меню оружия и возрождение на закрытом сервере."],
   '/guides/': ["How-to guides", "Install the mod, change one map safely or convert older spawn lists."],
   '/ru/guides/': ["Практические руководства", "Установите мод, безопасно настройте одну карту или перенесите старые точки возрождения."],
+  "/guides/equipment-troubleshooting/": ["Troubleshoot missing equipment", "Find skipped or duplicate /guns entries, check bot lists, and separate ReDeathmatch menu choices from spawn equipment."],
+  "/ru/guides/equipment-troubleshooting/": ["Почему оружие не появляется", "Найдите пропущенные строки и дубли в /guns, проверьте списки ботов и выясните, кто выдаёт оружие при спавне."],
   '/guides/change-map-config/': ["Change one map’s settings safely", "Test a map-specific config, verify active settings and restore the old file if needed."],
   '/ru/guides/change-map-config/': ["Безопасно измените настройки одной карты", "Проверьте конфиг отдельной карты, действующие настройки и безопасный откат."],
   '/reference/': ["Reference", "Look up ReDeathmatch commands, console variables, file paths and plugin components."],
