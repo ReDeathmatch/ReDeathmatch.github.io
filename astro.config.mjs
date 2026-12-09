@@ -9,14 +9,16 @@ export default defineConfig({
     title: 'ReDeathmatch',
     defaultLocale: 'root',
     locales: { root: { label: 'English', lang: 'en' }, ru: { label: 'Русский', lang: 'ru' } },
-    favicon: '/assets/favicon.png',
+    logo: { src: './docs/assets/favicon.png' },
+    favicon: '/assets/favicon-48.png',
     customCss: ['./src/styles/redm.css'],
     components: { Head: './src/components/Head.astro', Footer: './src/components/Footer.astro' },
     social: [{ icon: 'github', label: 'ReDeathmatch_AMXX on GitHub', href: 'https://github.com/ReDeathmatch/ReDeathmatch_AMXX' }],
     sidebar: [
-      group('Get started', 'Начало работы', ['getting-started', 'getting-started/requirements', 'getting-started/installation', 'getting-started/alternatives']),
-      group('Configure', 'Настройка', ['customizing', 'customizing/commands', 'customizing/convars', 'customizing/plugins',
-        group('Spawns', 'Точки возрождения', ['customizing/spawn-system', 'customizing/spawn-system/systems-compare', 'customizing/spawn-system/convertation'])]),
+      group('Tutorials', 'Уроки', ['tutorials', 'tutorials/first-session', 'tutorials/check-spawn-editor']),
+      group('How-to guides', 'Руководства', ['guides', 'getting-started/installation', 'guides/change-map-config', 'guides/ffa', 'guides/team-csdm', 'guides/bot-practice', 'customizing/spawn-system/convertation']),
+      group('Reference', 'Справочник', ['reference', 'getting-started/requirements', 'reference/config-files', 'reference/api', 'reference/natives', 'reference/forwards', 'customizing', 'customizing/commands', 'customizing/convars', 'customizing/plugins', 'customizing/spawn-system/systems-compare']),
+      group('Explanation', 'Объяснения', ['explanation', 'explanation/spawn-ownership', 'getting-started', 'customizing/spawn-system', 'getting-started/alternatives']),
       group('Project', 'Проект', ['work-with-documentation'])
     ],
     head: [

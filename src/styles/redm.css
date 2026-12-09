@@ -28,3 +28,30 @@
 .hero .tagline { max-width: 31rem; }
 .hero .action.primary { font-weight: 700; }
 .sl-markdown-content h2 { border-inline-start: .2rem solid var(--redm-amber); padding-inline-start: .55rem; }
+
+/* Original project emblem, with its own neutral backing for light and dark themes. */
+.site-title img {
+  flex: none;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: .13rem;
+  object-fit: contain;
+  border-radius: .4rem;
+  background: #e6e9ed;
+}
+.hero > img,
+.hero > picture,
+.hero > .hero-html {
+  place-self: center;
+}
+.hero img[src$="/assets/favicon.png"],
+.hero img[alt="ReDeathmatch logo"] {
+  inline-size: min(42vw, 14rem);
+  block-size: auto;
+  aspect-ratio: 1;
+  padding: 1rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 22%;
+  background: linear-gradient(145deg, #f8fafc, #cbd4df);
+  box-shadow: 0 .75rem 2rem #14171c30;
+}
