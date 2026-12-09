@@ -1,0 +1,15 @@
+---
+import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+const ru = Astro.locals.starlightRoute.lang === 'ru';
+---
+<DefaultFooter />
+<nav aria-label={ru ? 'Ресурсы проекта' : 'Project resources'} class="redm-footer">
+  <a href="https://github.com/ReDeathmatch/ReDeathmatch_AMXX/releases">{ru ? 'Релизы' : 'Releases'}</a>
+  <a href={ru ? '/ru/blog/' : '/blog/'}>{ru ? 'Блог' : 'Blog'}</a>
+  <a href="/feed_rss_created.xml">RSS</a>
+  <a href="/llms.txt">{ru ? 'Заметки для LLM' : 'LLM index'}</a>
+</nav>
+{import.meta.env.PROD && <noscript><img src="https://mc.yandex.ru/watch/96119686" alt="" width="1" height="1" hidden /></noscript>}
+<style>
+  .redm-footer { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block: 1.5rem; font-size: var(--sl-text-sm); }
+</style>

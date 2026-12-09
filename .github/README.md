@@ -58,3 +58,10 @@ docker run --rm -it -p 8000:8000 -v /${PWD}:/docs squidfunk/mkdocs-material
 ```
 
 Now you can open local MkDocs server: http://127.0.0.1:8000/
+## Astro Starlight
+
+Use Node.js 24 and run `npm ci`, then `npm run dev` for local preview or `npm run build` for the verified static site. The original bilingual articles remain in `docs/`. Astro content is generated from them, not duplicated in Git.
+
+The production URL remains https://redeathmatch.github.io/. Generated compatibility pages preserve the old case-sensitive URLs and their heading anchors. Starlight uses Pagefind for local search and builds the canonical sitemap; the build also exports raw Markdown and an `llms.txt` index. The former MkDocs feeds are kept as historical snapshots. The original `gh-pages` branch is kept as a rollback target.
+
+The GitHub Pages publishing source must be **GitHub Actions** for the deploy job. The previous branch-based source can be retained while checking the PR. After CI passes and Pages switches to Actions, run the workflow on `master` and verify the site. Leave the existing GA4 and Metrika counters connected to the same hostname.
