@@ -16,6 +16,8 @@ const titles = {
   '/ru/guides/ffa/': ["Профиль FFA", "Настройте игру каждый за себя и проверьте урон внутри номинальной команды."],
   '/guides/team-csdm/': ["Configure team CSDM", "Keep teams while enabling continuous respawn, and verify friendly-fire rules."],
   '/ru/guides/team-csdm/': ["Командный CSDM", "Сохраните команды и непрерывное возрождение, проверьте урон по своим."],
+  '/guides/spawn-protection/': ["Configure spawn protection", "Set a short immunity window, choose when attacks cancel it, and verify damage separately from the glow."],
+  '/ru/guides/spawn-protection/': ["Настроить защиту после возрождения", "Настройте длительность, снятие защиты при атаке и проверьте урон отдельно от свечения."],
   '/guides/bot-practice/': ["Set up bot practice", "Configure private practice on a compatible bot-enabled server."],
   '/ru/guides/bot-practice/': ["Тренировка с ботами", "Настройте закрытую тренировку на сервере с поддержкой ботов."],
   '/guides/custom-spawn-preset/': ["Create a custom spawn preset", "Choose between editing map spawn points and writing a ReDM spawn style. Build a repeatable CT-side bot drill with a Pawn addon."],
