@@ -1,0 +1,8 @@
+Use the barrier on a symmetric private aim map where both teams should stay near their own side. Do not deploy this recipe to objective maps: the implementation skips `de_`, `cs_` and `css_` prefixes and places the barrier from the average map-authored T and CT spawn positions, not from a mapper-defined midpoint or from the editor's preset JSON.
+
+1. Confirm the two teams actually start on opposite sides on your selected map. In the map's complete test profile set `"redm_aim_barrier": "1"` and `"redm_aim_barrier_always_show": "2"`, then start the map with ReDeathmatch active.
+2. Walk across the center from both directions. Check movement first, then watch for the on-touch beam effect. Repeat with `redm_aim_barrier_always_show 0`: the graphic should be gone, but contact should still affect movement. Value `1` draws repeatedly and is marked beta.
+3. Check narrow and elevated routes as well as the obvious lane. If the midpoint is unsuitable, disable the feature for that map rather than assuming the spawn editor can move it.
+4. Restore the prior map profile and change map. Before rolling out, test maps with their own `trigger_push` entities: the pinned Ham hook targets the class and does not check the custom barrier entity's index before handling touches.
+
+[Barrier placement and map filter](https://github.com/ReDeathmatch/ReDeathmatch_AMXX/blob/ab7e43a4a54c876eac789ed2800802203c9fbc34/cstrike/addons/amxmodx/scripting/ReDeathmatch/Features/AimBarriers.inc#L21-L120) · [Touch and redraw behavior](https://github.com/ReDeathmatch/ReDeathmatch_AMXX/blob/ab7e43a4a54c876eac789ed2800802203c9fbc34/cstrike/addons/amxmodx/scripting/ReDeathmatch/Features/AimBarriers.inc#L123-L216).

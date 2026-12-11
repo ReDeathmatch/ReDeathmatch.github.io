@@ -5,3 +5,5 @@ Start here if you have not played a round with your own ReDeathmatch server yet.
 3. [Inspect the spawn editor](/tutorials/check-spawn-editor/) without changing a published map layout.
 
 Already running the mod? Use the [how-to guides](/guides/) to change one thing without losing your working setup.
+
+- [Read the active round mode in a Pawn add-on](/tutorials/read-active-round-mode/): Build a read-only server command that distinguishes routing state, a base profile and a selected mode index.
