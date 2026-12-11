@@ -1,0 +1,7 @@
+For drills where players take turns on each side, configure the base `cvars` with `"redm_changeteam_unlimited": "1"` and `"redm_changeteam_freq": "5.0"`. The first option installs ReDeathmatch's team-selection behavior; the second is a number of seconds, bounded from 0 to 240. Without the first option, the plugin's cooldown does not apply.
+
+Join the test server, get past the initial team selection, then change sides via the normal team menu. As soon as it succeeds, try changing back; retry after five seconds. Expect ReDeathmatch to reject the immediate attempt. If the first change never succeeded, test ordinary team capacity and other team-management add-ons before increasing the delay. The post-hook advances the timer after a successful GameDLL result, not simply after someone opens a menu or makes an invalid choice.
+
+Expect the old-style team selector, with a spectator entry, when this option is on. Do not expect it to bypass every independent game rule or plugin restriction. If players should follow stock team-switching policy, leave `redm_changeteam_unlimited` at `"0"` and omit the custom cooldown.
+
+[Settings and bounds](https://github.com/ReDeathmatch/ReDeathmatch_AMXX/blob/ab7e43a4a54c876eac789ed2800802203c9fbc34/cstrike/addons/amxmodx/scripting/ReDeathmatch/ReDM_features.inc#L179-L197) · [Menu, guard and successful-change timer](https://github.com/ReDeathmatch/ReDeathmatch_AMXX/blob/ab7e43a4a54c876eac789ed2800802203c9fbc34/cstrike/addons/amxmodx/scripting/ReDeathmatch/ReDM_features.inc#L488-L544).

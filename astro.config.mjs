@@ -15,10 +15,10 @@ export default defineConfig({
     components: { Head: './src/components/Head.astro', Footer: './src/components/Footer.astro' },
     social: [{ icon: 'github', label: 'ReDeathmatch_AMXX on GitHub', href: 'https://github.com/ReDeathmatch/ReDeathmatch_AMXX' }],
     sidebar: [
-      group('Tutorials', 'Уроки', ['tutorials', 'tutorials/first-session', 'tutorials/check-spawn-editor']),
-      group('How-to guides', 'Руководства', ['guides', 'getting-started/installation', 'guides/change-map-config', 'guides/equipment-troubleshooting', 'guides/ffa', 'guides/team-csdm', 'guides/bot-practice', 'guides/spawn-protection', 'guides/custom-spawn-preset', 'customizing/spawn-system/convertation']),
+      group('Tutorials', 'Уроки', ['tutorials', 'tutorials/read-active-round-mode',  'tutorials/first-session', 'tutorials/check-spawn-editor']),
+      group('How-to guides', 'Руководства', ['guides', 'guides/rotate-round-modes', 'guides/configure-mode-voting', 'guides/aim-map-barrier', 'guides/configure-drop-key', 'guides/configure-combat-feedback', 'guides/team-switch-cooldown', 'guides/limit-kill-feed',  'getting-started/installation', 'guides/change-map-config', 'guides/equipment-troubleshooting', 'guides/ffa', 'guides/team-csdm', 'guides/bot-practice', 'guides/spawn-protection', 'guides/custom-spawn-preset', 'customizing/spawn-system/convertation']),
       group('Reference', 'Справочник', ['reference', 'getting-started/requirements', 'reference/config-files', 'reference/api', 'reference/natives', 'reference/forwards', 'customizing', 'customizing/commands', 'customizing/convars', 'customizing/plugins', 'customizing/spawn-system/systems-compare']),
-      group('Explanation', 'Объяснения', ['explanation', 'explanation/spawn-ownership', 'getting-started', 'customizing/spawn-system', 'getting-started/alternatives']),
+      group('Explanation', 'Объяснения', ['explanation', 'explanation/preset-spawn-filters', 'explanation/cvar-layering',  'explanation/spawn-ownership', 'getting-started', 'customizing/spawn-system', 'getting-started/alternatives']),
       group('Project', 'Проект', ['work-with-documentation'])
     ],
     head: [
