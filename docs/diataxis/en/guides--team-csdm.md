@@ -20,7 +20,7 @@ The three `mp_*` values are Game DLL controls for player relationships, friendly
 2. With two clients and after protection expires, first join the same team and check that a direct hit from one does not damage the other. Next move one client to the opposing team and confirm that a direct hit now damages the other player. [ReGameDLL's relationship and damage rules][damage] are what this test exercises.
 3. Confirm that an eliminated player respawns on that player's team without waiting for the next round.
 
-If teammates take damage, inspect both `mp_freeforall` and `mp_friendlyfire` after the map has loaded, then check other damage plugins. If the second test is blocked too, rule out spawn immunity before changing cvars. Use the existing [spawn editor and preset guide](/customizing/spawn-system/) when placing team-specific points.
+If teammates take damage, inspect both `mp_freeforall` and `mp_friendlyfire` after the map has loaded, then check other damage plugins. If the second test is blocked too, rule out [spawn immunity](/guides/spawn-protection/) before changing cvars. Use the existing [spawn editor and preset guide](/customizing/spawn-system/) when placing team-specific points.
 
 [baseline]: https://github.com/ReDeathmatch/ReDeathmatch_AMXX/blob/ab7e43a4a54c876eac789ed2800802203c9fbc34/cstrike/addons/amxmodx/configs/redm/gamemode_deathmatch.json#L130-L214
 [damage]: https://github.com/rehlds/ReGameDLL_CS/blob/781a68ae1c6fb652cf4fbc894970b4fb4dde19f9/regamedll/dlls/multiplay_gamerules.cpp#L3707-L3719
